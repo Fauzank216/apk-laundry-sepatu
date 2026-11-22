@@ -44,10 +44,20 @@
                     </a>
                 </div>
                 <div>
-                    <a href="{{route('admin.transaction.history')}}"
-                        class="{{request()->routeIs('admin.transaction.history') ? 'active' : '' }} text-sm flex items-center gap-4 text-slate-600 block py-2 px-4 hover:text-cyan-600 border border-transparent hover:border-cyan-700 hover:bg-cyan-50 rounded-sm">
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-                            stroke="currentColor" class="size-6">
+                    <a href="{{route('transactions.online')}}"
+                        class="{{request()->routeIs('transactions.online') ? 'active' : '' }} text-sm flex items-center gap-4 text-slate-600 block py-2 px-4 hover:text-cyan-600 border border-transparent hover:border-cyan-700 hover:bg-cyan-50 rounded-sm">
+                        <svg fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75" />
+                        </svg>
+
+                        Pesanan Online
+                    </a>
+                </div>
+                <div>
+                    <a href="{{route('transactions.history')}}"
+                        class="{{request()->routeIs('transactions.history') ? 'active' : '' }} text-sm flex items-center gap-4 text-slate-600 block py-2 px-4 hover:text-cyan-600 border border-transparent hover:border-cyan-700 hover:bg-cyan-50 rounded-sm">
+                        <svg fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
                             <path stroke-linecap="round" stroke-linejoin="round"
                                 d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25" />
                         </svg>
@@ -58,6 +68,7 @@
             </div>
         </div>
 
+        @if(Auth::user()->role == 'staff')
         <div class="my-2">
             <div class="mb-2 text-slate-400  text-sm">KELOLA DATA</div>
             <div>
@@ -107,13 +118,37 @@
                             Layanan
                         </a>
                     </li>
+                    <li>
+                        <a href="{{route('vouchers.index')}}"
+                            class="{{request()->routeIs('vouchers.index') ? 'active' : '' }} text-sm flex items-center gap-4 text-slate-600  py-2 px-4 block hover:text-cyan-600 border border-transparent hover:border-cyan-700 hover:bg-cyan-50 rounded-sm">
+                            <svg fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
+                                class="size-6">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M16.5 6v.75m0 3v.75m0 3v.75m0 3V18m-9-5.25h5.25M7.5 15h3M3.375 5.25c-.621 0-1.125.504-1.125 1.125v3.026a2.999 2.999 0 0 1 0 5.198v3.026c0 .621.504 1.125 1.125 1.125h17.25c.621 0 1.125-.504 1.125-1.125v-3.026a2.999 2.999 0 0 1 0-5.198V6.375c0-.621-.504-1.125-1.125-1.125H3.375Z" />
+                            </svg>
+
+                            Promo
+                        </a>
+                    </li>
                 </ul>
             </div>
         </div>
-
+        @endif
         <div class="my-2">
             <div class="text-sm mb-2 text-slate-400 text-sm">LOGOUT & AUDIT</div>
             <ul>
+                @if(Auth::user()->role == 'staff')
+                <li>
+                    <a href="{{route('report')}}"
+                        class="{{request()->routeIs('report') ? 'active' : '' }} text-sm flex items-center gap-4 text-slate-600  py-2 px-4 block hover:text-cyan-600 border border-transparent hover:border-cyan-700 hover:bg-cyan-50 rounded-sm">
+                        <svg fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M11.35 3.836c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 0 0 .75-.75 2.25 2.25 0 0 0-.1-.664m-5.8 0A2.251 2.251 0 0 1 13.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m8.9-4.414c.376.023.75.05 1.124.08 1.131.094 1.976 1.057 1.976 2.192V16.5A2.25 2.25 0 0 1 18 18.75h-2.25m-7.5-10.5H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V18.75m-7.5-10.5h6.375c.621 0 1.125.504 1.125 1.125v9.375m-8.25-3 1.5 1.5 3-3.75" />
+                        </svg>
+
+                        Laporan Penjualan
+                    </a>
+                </li>
                 <li>
                     <a href="/admin/petugas"
                         class="text-sm flex items-center gap-4 text-slate-700 block py-2 px-4 hover:text-cyan-600 border border-transparent hover:border-cyan-700 hover:bg-cyan-50 rounded-sm">
@@ -127,15 +162,20 @@
                         Log Activity
                     </a>
                 </li>
+                @endif
                 <li>
-                    <a href="#"
-                        class="text-sm flex items-center gap-4 text-slate-700 block py-2 px-4 hover:text-cyan-600 border border-transparent hover:border-cyan-700 hover:bg-cyan-50 rounded-sm">
-                        <svg fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
-                            <path stroke-linecap="round" stroke-linejoin="round"
-                                d="M8.25 9V5.25A2.25 2.25 0 0 1 10.5 3h6a2.25 2.25 0 0 1 2.25 2.25v13.5A2.25 2.25 0 0 1 16.5 21h-6a2.25 2.25 0 0 1-2.25-2.25V15m-3 0-3-3m0 0 3-3m-3 3H15" />
-                        </svg>
-                        Logout
-                    </a>
+                    <form action="{{route('auth.logout')}}" method="POST">
+                        @csrf
+                        <button type="submit"
+                            class="text-sm flex w-full items-center gap-4 text-slate-700 block py-2 px-4 hover:text-cyan-600 border border-transparent hover:border-cyan-700 hover:bg-cyan-50 rounded-sm">
+                            <svg fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
+                                class="size-6">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M8.25 9V5.25A2.25 2.25 0 0 1 10.5 3h6a2.25 2.25 0 0 1 2.25 2.25v13.5A2.25 2.25 0 0 1 16.5 21h-6a2.25 2.25 0 0 1-2.25-2.25V15m-3 0-3-3m0 0 3-3m-3 3H15" />
+                            </svg>
+                            Logout
+                        </button>
+                    </form>
 
                 </li>
             </ul>
@@ -150,15 +190,24 @@
                             d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
                     </svg>
                 </button>
-                <input type="search" placeholder="Cari Petugas..."
-                    class="text-xs md:text-base block flex-1 border border-gray-300 rounded-sm py-2 px-2 mx-2">
             </div>
-            <button class="hidden md:block cursor-pointer ms-auto">
-                <div
-                    class="w-12 h-12 rounded-full bg-slate-300 text-white font-bold text-sm flex items-center justify-center shrink-0">
-                    BD
+            <div class="ms-auto flex items-center gap-4">
+                <div>
+                    <svg fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
+                        class="cursor-pointer size-7">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M14.857 17.082a23.848 23.848 0 0 0 5.454-1.31A8.967 8.967 0 0 1 18 9.75V9A6 6 0 0 0 6 9v.75a8.967 8.967 0 0 1-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 0 1-5.714 0m5.714 0a3 3 0 1 1-5.714 0" />
+                    </svg>
                 </div>
-            </button>
+                <div>
+                    <button class="hidden cursor-pointer">
+                        <div
+                            class="w-12 h-12 rounded-full bg-slate-300 text-white font-bold text-sm flex items-center justify-center shrink-0">
+                            BD
+                        </div>
+                    </button>
+                </div>
+            </div>
         </nav>
         <div>
             @yield('content')
@@ -185,7 +234,7 @@
                     </div>
                 </div>
 
-                <button onclick="closeModal('success-modal')" type="button"
+                <button onclick="showModal('success-modal')" type="button"
                     class="cursor-pointer flex h-full items-center border-l border-gray-200 px-4 py-3 text-sm font-medium text-gray-500 transition hover:bg-gray-50 hover:text-gray-700">
                     Close
                 </button>
@@ -222,38 +271,7 @@
         </div>
     </main>
 
-    <script>
-    function showModal(id, path, btn) {
-        const modal = document.getElementById(id)
-        if (modal.classList.contains('hidden')) {
-            if (path) {
-                const form = modal.querySelector('form')
-                form.action = path
-                if (btn) {
-                    form.querySelector('input[name="_method"]').value = "PUT"
-                    const inputs = modal.querySelectorAll('.form-control')
-                    inputs.forEach(input => {
-                        input.value = btn.getAttribute(`data-${input.name}`)
-                    });
-                }
-            }
-            modal.classList.remove('hidden')
-        }
-    }
-
-    function closeModal(id) {
-        const modal = document.getElementById(id)
-        if (!modal.classList.contains('hidden')) {
-            const form = modal.querySelector('form')
-            if (form) {
-                form.reset()
-                form.action = "#"
-                form.querySelector('input[name="_method"]').value = "POST"
-            }
-            modal.classList.add('hidden')
-        }
-    }
-    </script>
+    <script src="{{asset('script.js')}}"></script>
     @stack('scripts')
 </body>
 

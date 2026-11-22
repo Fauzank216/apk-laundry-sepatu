@@ -1,4 +1,4 @@
-@extends('admin.layout')
+@extends('layouts.admin')
 @section('title', 'Transaksi')
 @section('content')
 <div class="px-1 md:py-4 md:px-8">
@@ -62,7 +62,7 @@
                 </div>
                 <hr class="my-2 border border-gray-100">
                 <div>
-                    <form>
+                    <div>
                         <div class="mb-2">
                             <label class="text-xs md:text-base mb-2 block" for="#">Nama / Tipe sepatu</label>
                             <input name="name" class="text-xs md:text-base w-full border border-gray-200 rounded-sm p-2"
@@ -120,7 +120,7 @@
                             </button>
 
                         </div>
-                    </form>
+                    </div>
                 </div>
 
             </div>
@@ -293,31 +293,31 @@
 @endsection
 @push('scripts')
 <script>
-const btnAddOrder = document.getElementById('btn-add-order')
-const form = document.querySelector('form')
-const cardContainer = document.getElementById('card-container')
-const selectService = document.querySelector('select[name="service"]')
-const selectMethod = document.getElementById('payment-method')
-const priceOfService = document.getElementById('service-price')
-const btnSaveOrder = document.getElementById('btn-save-order')
-let orders = []
+    const btnAddOrder = document.getElementById('btn-add-order')
+    const form = document.querySelector('form')
+    const cardContainer = document.getElementById('card-container')
+    const selectService = document.querySelector('select[name="service"]')
+    const selectMethod = document.getElementById('payment-method')
+    const priceOfService = document.getElementById('service-price')
+    const btnSaveOrder = document.getElementById('btn-save-order')
+    let orders = []
 
-selectService.addEventListener('change', function() {
-    priceOfService.value =
-        `Rp. ${parseInt(selectService[selectService.selectedIndex].getAttribute('data-price')).toLocaleString('id-ID')}`
-})
+    selectService.addEventListener('change', function() {
+        priceOfService.value =
+            `Rp. ${parseInt(selectService[selectService.selectedIndex].getAttribute('data-price')).toLocaleString('id-ID')}`
+    })
 
-function renderCard() {
-    cardContainer.innerHTML = ""
+    function renderCard() {
+        cardContainer.innerHTML = ""
 
-    if (orders.length === 0) {
-        cardContainer.innerHTML =
-            `<p class="text-xs text-slate-400 text-center py-4">Belum ada item sepatu yang ditambahkan.</p>`;
-        return;
-    }
+        if (orders.length === 0) {
+            cardContainer.innerHTML =
+                `<p class="text-xs text-slate-400 text-center py-4">Belum ada item sepatu yang ditambahkan.</p>`;
+            return;
+        }
 
-    cardContainer.innerHTML = orders.map((order, i) => {
-        return ` 
+        cardContainer.innerHTML = orders.map((order, i) => {
+            return ` 
             <hr class="my-2 border border-gray-100">
             <div class="flex justify-between items-center">
                     <div class="flex items-center gap-4">
@@ -354,138 +354,134 @@ function renderCard() {
 
                 </div>
             `
-    }).join('')
+        }).join('')
 
-}
-
-form.addEventListener('submit', function(e) {
-    e.preventDefault()
-})
-
-function calculateTotal() {
-    return orders.reduce((prev, curr) => {
-        return prev + curr.price
-    }, 0)
-}
-
-function updateTransactionSummary() {
-    let qty = orders.length
-    let discountPercentage = 0.2
-    let totalBeforeDiscount = calculateTotal()
-    let discountNominal = totalBeforeDiscount * discountPercentage
-    let totalAfterDiscount = totalBeforeDiscount - discountNominal
-
-    document.getElementById('qty').innerText = qty
-    document.getElementById('total-before-discount').innerText = `Rp. ${totalBeforeDiscount.toLocaleString('id-ID')}`
-    document.getElementById('discount-percentage').innerText = `${discountPercentage * 100}%`;
-    document.getElementById('nominal-discount').innerText = `Rp. -${discountNominal.toLocaleString('id-ID')}`
-    document.getElementById('total-after-discount').innerText = `Rp. ${totalAfterDiscount.toLocaleString('id-ID')}`
-
-}
-
-function addOrder() {
-    const inputShoesName = document.querySelector('input[name="name"]')
-    const notes = document.querySelector('textarea[name="description"]').value
-
-    if (!inputShoesName.value.trim() && !selectService.value) {
-        return alert('Tolong isi semuanya terlebih dahulu!')
     }
 
-    let selectedOptions = selectService.selectedIndex
-    let serviceName = selectService.options[selectedOptions].getAttribute('data-name')
-    let servicePrice = parseInt(selectService.options[selectedOptions].getAttribute('data-price'))
+    function calculateTotal() {
+        return orders.reduce((prev, curr) => {
+            return prev + curr.price
+        }, 0)
+    }
 
-    let serviceId = selectService.value
-    orders.push({
-        typeof_shoes: inputShoesName.value,
-        service_id: serviceId,
-        serviceName,
-        price: servicePrice,
-        img: null,
-        notes
-    })
+    function updateTransactionSummary() {
+        let qty = orders.length
+        let discountPercentage = 0.2
+        let totalBeforeDiscount = calculateTotal()
+        let discountNominal = totalBeforeDiscount * discountPercentage
+        let totalAfterDiscount = totalBeforeDiscount - discountNominal
 
-    form.reset()
-    updateTransactionSummary()
-    renderCard()
-}
+        document.getElementById('qty').innerText = qty
+        document.getElementById('total-before-discount').innerText = `Rp. ${totalBeforeDiscount.toLocaleString('id-ID')}`
+        document.getElementById('discount-percentage').innerText = `${discountPercentage * 100}%`;
+        document.getElementById('nominal-discount').innerText = `Rp. -${discountNominal.toLocaleString('id-ID')}`
+        document.getElementById('total-after-discount').innerText = `Rp. ${totalAfterDiscount.toLocaleString('id-ID')}`
 
-function editOrder(index) {
-    let order = orders[index]
-    document.querySelector('input[name="name"]').value = order.name
-    document.querySelector('select[name="service"]').value = order.service_id
-    document.querySelector('textarea[name="description"]').value = order.notes
-    orders.splice(index, 1)
-    updateTransactionSummary()
-    renderCard()
-}
+    }
 
-function deleteOrder(index) {
-    orders.splice(index, 1)
-    updateTransactionSummary()
-    renderCard()
-}
+    function addOrder() {
+        const inputShoesName = document.querySelector('input[name="name"]')
+        const notes = document.querySelector('textarea[name="description"]').value
 
-function transactionSuccess(data) {
-    const trxInvoice = document.getElementById('transaction-invoice')
-    const trxDate = document.getElementById('transaction-date')
+        if (!inputShoesName.value.trim() && !selectService.value) {
+            return alert('Tolong isi semuanya terlebih dahulu!')
+        }
 
-    trxInvoice.innerText = ""
-    trxDate.innerText = ""
-    if (!data) return
+        let selectedOptions = selectService.selectedIndex
+        let serviceName = selectService.options[selectedOptions].getAttribute('data-name')
+        let servicePrice = parseInt(selectService.options[selectedOptions].getAttribute('data-price'))
 
-    trxInvoice.innerText = "#" + data.no_invoice
-    trxDate.innerText = data.created_at
-    showModal('modal-transaction-success')
-}
+        let serviceId = selectService.value
+        orders.push({
+            typeof_shoes: inputShoesName.value,
+            service_id: serviceId,
+            serviceName,
+            price: servicePrice,
+            img: null,
+            notes
+        })
 
-function saveOrder() {
-    fetch('http://127.0.0.1:8000/api/transactions', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                'Accept': 'application/json',
-                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
-            },
-            body: JSON.stringify({
-                customer_id: document.getElementById('input-customer-id').value,
-                qty: orders.length,
-                payment_method: selectMethod.value,
-                total_amount: calculateTotal(),
-                amount_paid: document.getElementById('amount-paid').value,
-                order_type: 'walk-in',
-                details: orders
+        form.reset()
+        updateTransactionSummary()
+        renderCard()
+    }
+
+    function editOrder(index) {
+        let order = orders[index]
+        document.querySelector('input[name="name"]').value = order.name
+        document.querySelector('select[name="service"]').value = order.service_id
+        document.querySelector('textarea[name="description"]').value = order.notes
+        orders.splice(index, 1)
+        updateTransactionSummary()
+        renderCard()
+    }
+
+    function deleteOrder(index) {
+        orders.splice(index, 1)
+        updateTransactionSummary()
+        renderCard()
+    }
+
+    function transactionSuccess(data) {
+        const trxInvoice = document.getElementById('transaction-invoice')
+        const trxDate = document.getElementById('transaction-date')
+
+        trxInvoice.innerText = ""
+        trxDate.innerText = ""
+        if (!data) return
+
+        trxInvoice.innerText = "#" + data.no_invoice
+        trxDate.innerText = data.created_at
+        showModal('modal-transaction-success')
+    }
+
+    function saveOrder() {
+        fetch('http://127.0.0.1:8000/api/transactions', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json',
+                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+                },
+                body: JSON.stringify({
+                    customer_id: document.getElementById('input-customer-id').value,
+                    qty: orders.length,
+                    payment_method: selectMethod.value,
+                    total_amount: calculateTotal(),
+                    amount_paid: document.getElementById('amount-paid').value,
+                    order_type: 'walk-in',
+                    details: orders
+                })
             })
-        })
-        .then(response => response.json())
-        .then(response => {
-            transactionSuccess(response.data)
-        })
-        .catch(response => {
-            console.error(response)
-        })
-}
+            .then(response => response.json())
+            .then(response => {
+                transactionSuccess(response.data)
+            })
+            .catch(response => {
+                console.error(response)
+            })
+    }
 
 
-btnSaveOrder.addEventListener('click', saveOrder)
-btnAddOrder.addEventListener('click', addOrder)
+    btnSaveOrder.addEventListener('click', saveOrder)
+    btnAddOrder.addEventListener('click', addOrder)
 
-// end of transactions
-const searchInput = document.getElementById('search-customer')
-const searchResult = document.getElementById('search-result')
-const searchBtn = document.getElementById('btn-search')
+    // end of transactions
+    const searchInput = document.getElementById('search-customer')
+    const searchResult = document.getElementById('search-result')
+    const searchBtn = document.getElementById('btn-search')
 
-function renderCustomer(data) {
-    searchResult.innerHTML = ""
-    if (!data) {
-        searchResult.innerHTML = `<li
+    function renderCustomer(data) {
+        searchResult.innerHTML = ""
+        if (!data) {
+            searchResult.innerHTML = `<li
         class = "text-xs md:text-base border-b border-gray-200 p-2 text-slate-500 cursor-pointer hover:bg-gray-50" > Data tidak ditemukan <
             /li>`
-        return
-    }
+            return
+        }
 
-    data.forEach((d, i) => {
-        searchResult.innerHTML += `<tr>
+        data.forEach((d, i) => {
+            searchResult.innerHTML += `<tr>
             <td class="p-2 border border-gray-200">${i}</td>
             <td class="p-2 border border-gray-200">${d.name}</td>
             <td class="p-2 border border-gray-200">${d.no_telp}</td>
@@ -494,12 +490,12 @@ function renderCustomer(data) {
             </td>
         </tr>
 `
-    });
-}
+        });
+    }
 
-function renderCustomerInfo(data) {
-    const customerInfo = document.getElementById('customer-info')
-    customerInfo.innerHTML = `
+    function renderCustomerInfo(data) {
+        const customerInfo = document.getElementById('customer-info')
+        customerInfo.innerHTML = `
     <div class="flex items-center gap-4">
                         <div
                             class="w-9 h-9 rounded-full bg-cyan-100 text-cyan-700 font-bold text-xs flex items-center justify-center shrink-0">
@@ -520,44 +516,44 @@ function renderCustomerInfo(data) {
                             </button>
      </div>
     `
-}
-
-function findCustomer(e) {
-    let value = e.target.value.trim()
-
-    if (!value) {
-        searchResult.innerHTML = ""
-        return
     }
 
-    fetch(`http://127.0.0.1:8000/api/customers?search=${value}`, {
-            method: 'GET',
-            headers: {
-                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
-            }
-        })
-        .then(response => response.json())
-        .then(data => {
-            renderCustomer(data)
-        })
-        .catch(response => {
-            console.error(response)
-        })
-}
+    function findCustomer(e) {
+        let value = e.target.value.trim()
 
-searchInput.addEventListener('input', findCustomer)
-searchBtn.addEventListener('click', function(e) {
-    const li = document.querySelector('input[name="checkbox-customer"]:checked')
-    console.log(li)
-    if (!li) return
+        if (!value) {
+            searchResult.innerHTML = ""
+            return
+        }
 
-    renderCustomerInfo({
-        name: li.dataset.name,
-        no_telp: li.dataset.no_telp,
-        id: li.dataset.id
+        fetch(`http://127.0.0.1:8000/api/customers?search=${value}`, {
+                method: 'GET',
+                headers: {
+                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                renderCustomer(data)
+            })
+            .catch(response => {
+                console.error(response)
+            })
+    }
+
+    searchInput.addEventListener('input', findCustomer)
+    searchBtn.addEventListener('click', function(e) {
+        const li = document.querySelector('input[name="checkbox-customer"]:checked')
+        console.log(li)
+        if (!li) return
+
+        renderCustomerInfo({
+            name: li.dataset.name,
+            no_telp: li.dataset.no_telp,
+            id: li.dataset.id
+        })
+
+        closeModal('modal-search-customer')
     })
-
-    closeModal('modal-search-customer')
-})
 </script>
 @endpush

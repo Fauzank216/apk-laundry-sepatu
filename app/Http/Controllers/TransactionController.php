@@ -7,6 +7,7 @@ use App\Models\Service;
 use App\Models\Transaction;
 use App\Models\Transaction_detail;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
@@ -116,71 +117,45 @@ class TransactionController extends Controller
         return redirect()->back();
     }
 
+
+    public function report(Request $request)
+    {
+        $transactions = Transaction::with('customers', 'details.services')->latest()->get();
+        return view('admin.report', compact('transactions'));
+    }
+
+
+    public function getRecap(Request $request)
+    {
+        $transactions = Transaction::whereBetween('created_at', [$request->startFrom, $request->endAt])->with('customers', 'details.services')->get();
+        return response()->json(['message' => 'Data successfully retrievied.', 'data' => compact('transactions')]);
+    }
+
     public function history()
     {
-        $transactions = Transaction::with('details', 'customers')->paginate(5);
+        $transactions = Transaction::with('details', 'customers')->get();
         // dd($transactions->toArray());
         return view('admin.transactions.history', compact('transactions'));
+    }
+
+
+    public function customerHistory()
+    {
+        $transactions = Transaction::where('customer_id', Auth::user()->id)->with('details', 'tracks')->get();
+        return view('customer.history', compact('transactions'));
     }
 
     public function show(Request $request, Transaction $transaction)
     {
         $transaction = $transaction->load('customers', 'details.services', 'tracks');
         // dd($transaction->tracks()->where('status', 'done')->latest()->get()->toArray());
-        return view('admin.transactions.detail', compact('transaction'));
+
+        if (Auth::user()->role == 'customer') {
+            return view('customer.detail', compact('transaction'));
+        }
+
+        if (Auth::user()->role == 'staff') {
+            return view('admin.transactions.detail', compact('transaction'));
+        }
     }
 }
-
-/*
-    1. Invoice
-    2. Identitas pelanggan
-    3. Tanggal transaksi
-    4. Detail transaksi, meliputi jenis sepatu, catatan, dan jumlah pasang sepatu
-    5. Rincian biaya, meliputi tagihan, jumlah dibayar, sisa bayar dan metode pembayaran
-    6. Rinican layanan dan biaya, meliputi Nama layanan, qty, harga satuan dan subtotal
-    customer hasMany transaction hasMany details hasMany services
-    {
-    id: 10,
-    invoice_number: "INV-20261004-001",
-
-    customer: {
-        id: 1,
-        name: "Budi Santoso",
-        phone: "0897887338",
-        address: "Jl. Teratai..."
-    },
-
-    details: [
-        {
-            id: 8,
-            typeof_shoes: "Nike Air Force",
-            notes: "...",
-            subtotal: 30000,
-
-            service: {
-                id: 2,
-                name: "Cuci standar",
-                price: 20000
-            }
-        }
-    ],
-
-    payment: {
-        status: "paid",
-        method: "qris",
-        total: 40000
-    },
-
-    progress: [
-        {
-            status: "received",
-            date: "..."
-        },
-        {
-            status: "washing",
-            date: "..."
-        }
-    ]
-}
-
-*/

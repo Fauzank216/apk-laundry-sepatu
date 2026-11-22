@@ -10,7 +10,14 @@ class UserController extends Controller
     public function index()
     {
         $users = User::all();
-        return view('admin.user', compact('users'));
+        return view('admin.users.index', compact('users'));
+    }
+
+    public function search(Request $request)
+    {
+        $search = $request->input('search');
+        $users = User::where('email', 'LIKE', "%{$search}%")->get();
+        return response()->json($users);
     }
 
     public function store(Request $request)

@@ -11,13 +11,23 @@
     font-display: swap;
 }
 
+@font-face {
+    font-family: 'Baloo 2';
+    src: url('Baloo2-VariableFont_wght.tff') format('truetype');
+}
+
 @theme {
+    --font-display: "Baloo 2", sans-serif;
     --font-sans: 'Poppins', 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
 }
 
 * {
     scrollbar-width: none;
+}
+
+html {
+    scroll-behavior: smooth;
 }
 
 button {
@@ -60,4 +70,74 @@ button {
 
 .kedap {
     animation: kedip 1s ease-in-out infinite;
+}
+
+@keyframes float-badge {
+
+    0%,
+    100% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-7px);
+    }
+}
+
+@keyframes float-badge-alt {
+
+    0%,
+    100% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(7px);
+    }
+}
+
+.animate-float-badge {
+    animation: float-badge 3.4s ease-in-out infinite;
+    will-change: transform;
+}
+
+.animate-float-badge-alt {
+    animation: float-badge-alt 3.8s ease-in-out infinite;
+    will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .animate-float-badge,
+    .animate-float-badge-alt {
+        animation: none;
+    }
+}
+
+@media print {
+
+    body * {
+        visibility: hidden;
+    }
+
+    @page {
+        size: 80mm auto;
+
+    }
+
+    .print-area,
+    .print-area * {
+        visibility: visible;
+    }
+
+    .print-area {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        box-shadow: none !important;
+        border: none !important;
+    }
 }

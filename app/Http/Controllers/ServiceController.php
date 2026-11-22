@@ -10,7 +10,13 @@ class ServiceController extends Controller
     public function index()
     {
         $services = Service::all();
-        return view('admin.service', compact('services'));
+        return view('admin.services.index', compact('services'));
+    }
+
+    public function search(Request $request)
+    {
+        $services = Service::where('name', 'LIKE', '%' . "{$request->input('search')}" . '%')->get();
+        return response()->json($services);
     }
 
     public function store(Request $request)

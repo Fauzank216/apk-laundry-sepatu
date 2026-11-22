@@ -10,7 +10,7 @@ class CustomerController extends Controller
     public function index()
     {
         $customers = Customer::all();
-        return view('admin.customer', compact('customers'));
+        return view('admin.customers.index', compact('customers'));
     }
 
     public function search(Request $request)
@@ -54,5 +54,11 @@ class CustomerController extends Controller
     {
         $customer->delete();
         return redirect()->back()->with('success', 'Data berhasil dihapus');
+    }
+
+    public function history(Request $request)
+    {
+
+        return view('customer.history');
     }
 }
