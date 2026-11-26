@@ -68,6 +68,33 @@
                     <p class="text-red-300 text-sm mt-1"></p>
                 </div>
 
+
+                <div class="mb-4">
+                    <label class="mb-2 block text-xs md:text-base font-medium text-slate-700" for="email">
+                        Tautkan <span class="text-red-500">*</span>
+                    </label>
+
+                    <input id="search-customer" data-path="customers" name="search-customer" type="search"
+                        placeholder="Masukkan identitas pelanggan..." autocomplete="off"
+                        class="text-xs md:text-base form-control w-full rounded-md border border-slate-300 px-4 py-2.5 text-xs md:text-base text-slate-700 placeholder-slate-400 outline-none transition focus:border-cyan-500 focus:ring-2 focus:ring-cyan-100">
+
+                    <div class="mt-2 w-full shadow-sm bg-white">
+                        <table class="text-xs md:text-base w-full text-center border border-gray-200">
+                            <thead>
+                                <tr>
+                                    <th class="p-2 border border-gray-200">#</th>
+                                    <th class="p-2 border border-gray-200">Nama</th>
+                                    <th class="p-2 border border-gray-200">No telp</th>
+                                    <th class="p-2 border border-gray-200">Pilih</th>
+                                </tr>
+                            </thead>
+                            <tbody id="search-result">
+
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
                 <div class="flex items-center justify-end gap-3 border-t border-gray-200 pt-4">
 
                     <button onclick="showModal('modal-users')" type="button"

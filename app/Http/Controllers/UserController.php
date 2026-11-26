@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Customer;
 use App\Models\User;
 use Illuminate\Http\Request;
 
@@ -43,6 +44,13 @@ class UserController extends Controller
                 'role' => ['nullable']
             ]
         );
+
+
+        if ($request->has("selected_customer")) {
+            $customer = Customer::where('id', $request->selected_customer)->first();
+            $customer->user_id = $user->id;
+            $customer->save();
+        }
 
         $user->update($validated);
         return redirect()->back()->with('success', 'Data berhasil diperbarui');

@@ -69,7 +69,7 @@
                             </button>
                         </a>
 
-                        <button
+                        <button onclick="printStruk('{{$transaction}}')"
                             class="text-xs md:text-base cursor-pointer bg-slate-500 rounded-sm text-white p-2 hover:bg-slate-600">
                             <svg fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
                                 class="size-4 md:size-6">
@@ -84,4 +84,7 @@
         </table>
     </div>
 </div>
+
+@include('components.struk')
+
 @endsection

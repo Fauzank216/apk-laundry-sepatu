@@ -12,7 +12,7 @@
                     </p>
                 </div>
                 <div>
-                    <a href="{{route('admin.transaction.history')}}" class="text-white">
+                    <a href="{{route('transactions.history')}}" class="text-white">
                         <svg fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
                         </svg>
@@ -314,7 +314,7 @@
 <div class="text-xs fixed h-15 z-20 w-full h-[max-content] left-0 bottom-0 shadow-sm border border-gray-200 bg-white">
     <div class="flex items-center justify-center md:justify-end gap-2 h-full p-4">
         <div>
-            <button onclick="printStruk()"
+            <button onclick="printStruk('{{$transaction}}')"
                 class="font-semibold rounded-sm px-2 py-1 bg-slate-300 text-slate-600 flex items-center gap-1 hover:bg-slate-400">
                 <svg fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
                     <path stroke-linecap="round" stroke-linejoin="round"
@@ -342,95 +342,6 @@
 
 </div>
 
-<div id="struk-cetak"
-    class="print-area hidden bg-white p-4 rounded-lg shadow-md border border-gray-200 w-[320px] mx-auto font-mono text-xs">
-
-    <!-- Header Struk -->
-    <div class="text-center mb-3">
-        <h2 class="text-base font-bold uppercase tracking-wider">SHOES CARE</h2>
-        <p class="text-[10px] text-gray-600">Jl. Merdeka No. 10, Bandung</p>
-        <p class="text-[10px] text-gray-600">WA: 0812-3456-7890</p>
-    </div>
-
-    <div class="border-b border-dashed border-gray-400 my-2"></div>
-
-    <!-- Meta Transaksi -->
-    <div class="space-y-1 mb-2">
-        <div class="flex justify-between">
-            <span>No. Nota:</span>
-            <span class="font-bold">#{{$transaction->no_invoice}}</span>
-        </div>
-        <div class="flex justify-between">
-            <span>Tgl Masuk:</span>
-            <span>{{$transaction->created_at->format('d M, H:i')}}</span>
-        </div>
-        <div class="flex justify-between">
-            <span>Estimasi:</span>
-            <span>{{$transaction->created_at->addDays(3)->format('d M, H:i')}}</span>
-        </div>
-        <div class="flex justify-between">
-            <span>Pelanggan:</span>
-            <span class="font-bold">{{$transaction->customers->name}}</span>
-        </div>
-    </div>
-
-    <div class="border-b border-dashed border-gray-400 my-2"></div>
-
-    <!-- Detail Barang -->
-    <div class="space-y-2 mb-3">
-        @foreach($transaction['details'] as $detail)
-        <div>
-            <p class="font-bold">{{$detail->typeof_shoes}}</p>
-            <div class="flex justify-between text-gray-600 pl-2">
-                <span>{{$detail->services->name}}</span>
-                <span>Rp {{Number::format($detail->services->price, locale:'id-ID')}}</span>
-            </div>
-        </div>
-        @endforeach
-    </div>
-
-    <div class="border-b border-dashed border-gray-400 my-2"></div>
-
-    <!-- Rincian Biaya -->
-    <div class="space-y-1">
-        <div class="flex justify-between font-bold text-sm">
-            <span>TOTAL:</span>
-            <span>Rp {{Number::format($transaction->total_amount, locale : 'id-ID')}}</span>
-        </div>
-        <div class="flex justify-between text-gray-600">
-            <span>Status:</span>
-            <span class="font-bold uppercase border px-1 border-gray-800">
-                @if($transaction->payment_status == 'paid')
-                lunas
-                @else
-                belum lunas
-                @endif
-            </span>
-        </div>
-    </div>
-
-    <div class="border-b border-dashed border-gray-400 my-3"></div>
-
-    <!-- Syarat & Catatan -->
-    <div class="text-[9px] text-gray-500 text-center leading-tight space-y-1">
-        <p>* Pengambilan wajib membawa nota ini.</p>
-        <p>* Sepatu yang tidak diambil >30 hari di luar tanggung jawab kami.</p>
-        <p class="font-bold text-gray-700 mt-2">-- Terima Kasih --</p>
-    </div>
-
-</div>
+@include('components.struk')
 
 @endsection
-@push('scripts')
-<script>
-    function printStruk() {
-
-        const struk = document.getElementById('struk-cetak');
-        struk.classList.remove('hidden');
-
-        window.print();
-
-        struk.classList.add('hidden');
-    }
-</script>
-@endpush

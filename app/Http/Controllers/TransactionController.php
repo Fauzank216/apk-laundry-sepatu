@@ -133,7 +133,7 @@ class TransactionController extends Controller
 
     public function history()
     {
-        $transactions = Transaction::with('details', 'customers')->get();
+        $transactions = Transaction::with('details.services', 'customers')->get();
         // dd($transactions->toArray());
         return view('admin.transactions.history', compact('transactions'));
     }

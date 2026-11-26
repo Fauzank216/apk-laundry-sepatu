@@ -25,7 +25,7 @@
                         <a href="#home">Beranda</a>
                     </div>
                     <div class="px-6 py-2">
-                        <a href="#">Promo</a>
+                        <a href="#promo">Promo</a>
                     </div>
                     <div class="px-6 py-2">
                         <a href="#laundry-services">Layanan</a>
@@ -34,7 +34,7 @@
                         <a href="#order-form">Pesan</a>
                     </div>
                     <div class="px-6 py-2">
-                        <a href="{{route('customer.history')}}">Riwayat</a>
+                        <a href="{{route('transactions.history')}}">Riwayat</a>
                     </div>
                 </div>
             </div>

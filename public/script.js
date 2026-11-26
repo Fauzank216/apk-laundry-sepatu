@@ -43,18 +43,23 @@ function setUpForDelete(url) {
 
 function clearForm() {
     const form = document.querySelector('#crud-form')
-    const inputs = Array.from(form.querySelectorAll('.form-control'))
-    inputs.forEach(input => {
-        input.value = ""
-    })
-
+    if (form != null) {
+        const inputs = Array.from(form.querySelectorAll('.form-control'))
+        inputs.forEach(input => {
+            input.value = ""
+        })
+    }
 }
 
-const input = document.querySelector('.input-search')
 
 async function getData(path) {
     try {
-        const response = await fetch(`http://127.0.0.1:8000/api/${path}`)
+        const response = await fetch(`http://127.0.0.1:8000/api/${path}`, {
+            headers: {
+                'X-Requested-With': 'XMLHttpRequest',
+                'Accept': 'application/json'
+            }
+        })
 
         if (!response.ok) {
             throw new Error('Aksi gagal dilakukan')
@@ -72,10 +77,14 @@ async function searching(path, key) {
     return data
 }
 
-if (input) {
-    input.addEventListener('input', async function (e) {
-        const path = e.target.getAttribute('data-path')
-        let result = await searching(path, e.target.value)
-        console.log(result)
-    })
+function addEventOnSearchInput(fn, searchId) {
+    const input = document.getElementById(searchId)
+
+    if (input) {
+        input.addEventListener('input', async function (e) {
+            const path = e.target.getAttribute('data-path')
+            let result = await searching(path, e.target.value)
+            fn(result)
+        })
+    }
 }

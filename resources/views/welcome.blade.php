@@ -14,6 +14,10 @@
         </h1>
         <div class="flex flex-wrap items-center gap-4 text-sm text-slate-600 ml-2">
             <div class="flex items-center gap-2">
+                <button class="rounded-2xl border-2 border-[#08333a] bg-white px-4 py-2.5">Pesan
+                    Sekarang</button>
+            </div>
+            <div class="flex items-center gap-2">
                 <span class="font-bold text-slate-900">200+</span>
                 <span>Pelanggan</span>
             </div>
@@ -67,106 +71,47 @@
     </div>
 </section>
 
-<section id="laundry-services" class="min-h-screen flex justify-center items-center px-4 py-12">
-    <div class="w-full max-w-6xl">
-        <h2 class="font-display text-center text-[2rem] font-bold text-slate-800">Layanan Laundry</h2>
-        <p class="mt-1 text-center text-slate-500">
-            Pilih perawatan spesialis yang tepat sesuai jenis dan kondisi sepatu kesayangan Anda.
-        </p>
+<section id="laundry-services" class="py-20 px-6 bg-slate-50/50 scroll-mt-16">
+    <div class="max-w-7xl mx-auto">
 
-        <div class="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            <!-- Kartu 1: Unyellowing -->
-            <div
-                class="group cursor-pointer rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition hover:-translate-y-1 hover:border-[#0b6b78]/40 hover:shadow-md">
-                <div class="flex h-36 items-center justify-center rounded-xl bg-slate-100/80 p-4">
-                    <img src="{{ asset('img/sepatu.webp') }}" alt="Unyellowing"
-                        class="max-h-full w-auto object-contain" />
-                </div>
-                <div class="mt-4">
-                    <h3 class="font-display text-lg font-bold text-slate-900">Unyellowing</h3>
-                    <p class="mt-1.5 line-clamp-2 text-xs leading-relaxed text-slate-500">
-                        Mengatasi noda kuning pada midsole dan sol karet agar tampilan sepatu cerah kembali.
-                    </p>
-                </div>
-                <div class="mt-4 flex items-center justify-between border-t border-slate-100 pt-3">
-                    <span class="text-sm font-bold text-[#0b6b78]">Rp35.000</span>
-                    <span class="inline-flex items-center gap-1 text-xs font-medium text-slate-600">
-                        <svg class="h-4 w-4 fill-current text-amber-400" viewBox="0 0 20 20" aria-hidden="true">
-                            <path
-                                d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                        </svg>
-                        <span>4.9</span>
-                    </span>
-                </div>
-            </div>
+        <div class="max-w-2xl mx-auto text-center space-y-3 mb-12">
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">Layanan Laundry</h2>
+            <p class="text-slate-500 text-sm sm:text-base leading-relaxed">
+                Pilih perawatan spesialis yang tepat sesuai jenis dan kondisi sepatu kesayangan Anda untuk hasil bersih
+                maksimal.
+            </p>
+        </div>
 
-            <!-- Kartu 2: Deep Cleaning -->
+        <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
             <div
-                class="group cursor-pointer rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition hover:-translate-y-1 hover:border-[#0b6b78]/40 hover:shadow-md">
-                <div class="flex h-36 items-center justify-center rounded-xl bg-slate-100/80 p-4">
-                    <img src="{{ asset('img/sepatu.webp') }}" alt="Deep Cleaning"
-                        class="max-h-full w-auto object-contain" />
-                </div>
-                <div class="mt-4">
-                    <h3 class="font-display text-lg font-bold text-slate-900">Deep Cleaning</h3>
-                    <p class="mt-1.5 line-clamp-2 text-xs leading-relaxed text-slate-500">
-                        Pembersihan menyeluruh pada upper, midsole, outsole, tali, dan insole sepatu.
-                    </p>
-                </div>
-                <div class="mt-4 flex items-center justify-between border-t border-slate-100 pt-3">
-                    <span class="text-sm font-bold text-[#0b6b78]">Rp30.000</span>
-                    <span class="inline-flex items-center gap-1 text-xs font-medium text-slate-600">
-                        <svg class="h-4 w-4 fill-current text-amber-400" viewBox="0 0 20 20" aria-hidden="true">
-                            <path
-                                d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                        </svg>
-                        <span>4.9</span>
-                    </span>
-                </div>
-            </div>
+                class="group relative flex flex-col justify-between rounded-2xl border border-slate-100 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-cyan-200 hover:shadow-xl hover:shadow-cyan-900/5">
+                <div>
 
-            <!-- Kartu 3: Fast Cleaning -->
-            <div
-                class="group cursor-pointer rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition hover:-translate-y-1 hover:border-[#0b6b78]/40 hover:shadow-md">
-                <div class="flex h-36 items-center justify-center rounded-xl bg-slate-100/80 p-4">
-                    <img src="{{ asset('img/sepatu.webp') }}" alt="Fast Cleaning"
-                        class="max-h-full w-auto object-contain" />
-                </div>
-                <div class="mt-4">
-                    <h3 class="font-display text-lg font-bold text-slate-900">Fast Cleaning</h3>
-                    <p class="mt-1.5 line-clamp-2 text-xs leading-relaxed text-slate-500">
-                        Perawatan kilat untuk bagian upper dan midsole agar sepatu siap dipakai lagi.
-                    </p>
-                </div>
-                <div class="mt-4 flex items-center justify-between border-t border-slate-100 pt-3">
-                    <span class="text-sm font-bold text-[#0b6b78]">Rp20.000</span>
-                    <span class="inline-flex items-center gap-1 text-xs font-medium text-slate-600">
-                        <svg class="h-4 w-4 fill-current text-amber-400" viewBox="0 0 20 20" aria-hidden="true">
-                            <path
-                                d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                        </svg>
-                        <span>4.8</span>
-                    </span>
-                </div>
-            </div>
+                    <div
+                        class="relative overflow-hidden rounded-xl bg-slate-50 p-4 aspect-[4/3] flex items-center justify-center">
+                        <img src="{{ asset('img/sepatu.webp') }}" alt="Unyellowing"
+                            class="max-h-32 w-auto object-contain transition-transform duration-500 group-hover:scale-110" />
+                    </div>
 
-            <!-- Kartu 4: Suede & Leather Care -->
-            <div
-                class="group cursor-pointer rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition hover:-translate-y-1 hover:border-[#0b6b78]/40 hover:shadow-md">
-                <div class="flex h-36 items-center justify-center rounded-xl bg-slate-100/80 p-4">
-                    <img src="{{ asset('img/sepatu.webp') }}" alt="Suede & Leather Care"
-                        class="max-h-full w-auto object-contain" />
+                    <div class="mt-5 space-y-2">
+                        <h3 class="text-lg font-bold text-slate-900 group-hover:text-cyan-700 transition-colors">
+                            Unyellowing</h3>
+                        <p class="text-xs leading-relaxed text-slate-500 line-clamp-3">
+                            Mengatasi noda kuning pada midsole dan sol karet agar tampilan sepatu cerah kembali seperti
+                            baru.
+                        </p>
+                    </div>
                 </div>
-                <div class="mt-4">
-                    <h3 class="font-display text-lg font-bold text-slate-900">Suede &amp; Leather Care</h3>
-                    <p class="mt-1.5 line-clamp-2 text-xs leading-relaxed text-slate-500">
-                        Perawatan khusus bahan sensitif dan kulit agar tekstur serta warnanya tetap terjaga.
-                    </p>
-                </div>
-                <div class="mt-4 flex items-center justify-between border-t border-slate-100 pt-3">
-                    <span class="text-sm font-bold text-[#0b6b78]">Rp40.000</span>
-                    <span class="inline-flex items-center gap-1 text-xs font-medium text-slate-600">
-                        <svg class="h-4 w-4 fill-current text-amber-400" viewBox="0 0 20 20" aria-hidden="true">
+
+                <div class="mt-6 pt-4 border-t border-slate-50 flex items-center justify-between">
+                    <div class="flex flex-col">
+                        <span
+                            class="text-[10px] uppercase tracking-wider font-semibold text-slate-400 leading-none">Harga</span>
+                        <span class="text-base font-extrabold text-cyan-700 mt-1">Rp35.000</span>
+                    </div>
+                    <span
+                        class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-50 text-xs font-bold text-amber-700">
+                        <svg class="h-3.5 w-3.5 fill-current text-amber-500" viewBox="0 0 20 20">
                             <path
                                 d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
                         </svg>
@@ -178,82 +123,130 @@
     </div>
 </section>
 
-<section id="promo" class="py-16 px-4">
-    <div class="mx-auto max-w-6xl">
-        <div class="mb-6 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
-            <div>
-                <h2 class="font-display text-[2rem] font-bold text-slate-800">Promo Minggu Ini</h2>
-                <p class="text-sm text-slate-500">Masukkan kode saat mengisi form reservasi di bawah.</p>
-            </div>
+<section id="promo" class="py-20 px-6 bg-white scroll-mt-16">
+    <div class="max-w-7xl mx-auto">
+        <div class="max-w-2xl mx-auto text-center space-y-3 mb-12">
+
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">Promo Menarik Minggu Ini</h2>
+            <p class="text-slate-500 text-sm sm:text-base leading-relaxed">
+                Salin kode promo di bawah ini dan masukkan saat mengisi formulir reservasi untuk mendapatkan potongan
+                harga langsung.
+            </p>
         </div>
 
-        <div class="grid grid-cols-1 gap-4 lg:grid-cols-12">
-            <!-- Sorotan Utama (Kiri - 7 Kolom) -->
-            <div class="flex flex-col justify-between rounded-2xl bg-[#0b6b78] p-6 text-white sm:p-8 lg:col-span-7">
-                <div>
-                    <span class="inline-block rounded-md bg-white/15 px-2.5 py-1 text-xs font-medium text-teal-50">
-                        Khusus Pelanggan Baru
+        <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+
+            <div
+                class="group relative flex flex-col justify-between overflow-hidden rounded-3xl bg-cyan-700 p-6 text-white sm:p-8 lg:col-span-7 shadow-xl shadow-cyan-900/10 transition-all duration-300 hover:-translate-y-1">
+                <div
+                    class="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-white/5 blur-2xl group-hover:bg-white/10 transition-all duration-500">
+                </div>
+
+                <div class="relative z-10 space-y-4">
+                    <span
+                        class="inline-flex items-center rounded-xl bg-white/10 px-3 py-1.5 text-xs font-semibold text-teal-50 backdrop-blur-sm border border-white/10">
+                        ✨ Khusus Pelanggan Baru
                     </span>
-                    <h3 class="font-display mt-4 text-3xl font-bold leading-snug sm:text-4xl">
-                        Potongan 20% untuk cuci sepatu pertama kali.
+                    <h3 class="text-2xl sm:text-4xl font-extrabold leading-[1.2] tracking-tight">
+                        Diskon Potongan 20% <br class="hidden sm:inline">Cuci Sepatu Pertama
                     </h3>
-                    <p class="mt-2 max-w-md text-sm text-teal-100/90">
-                        Berlaku untuk Deep Cleaning &amp; Unyellowing. Tanpa minimal jumlah sepatu.
+                    <p class="max-w-md text-sm text-cyan-50/80 leading-relaxed">
+                        Berlaku eksklusif untuk layanan <span class="font-semibold text-white">Deep Cleaning</span>
+                        &amp; <span class="font-semibold text-white">Unyellowing</span>. Nikmati perawatan premium tanpa
+                        minimal kuantitas.
                     </p>
                 </div>
 
-                <div class="mt-8 flex flex-wrap items-center gap-3">
+                <!-- Bagian Kupon / CTA -->
+                <div
+                    class="relative z-10 mt-8 flex flex-col sm:flex-row sm:items-center gap-4 border-t border-white/10 pt-6">
                     <button type="button" data-copy="LND017R"
-                        class="btn-copy-promo cursor-pointer rounded-lg bg-white px-4 py-2.5 text-sm font-bold text-[#0b6b78] transition hover:bg-teal-50">
-                        Pakai Kode: LND017R
+                        class="btn-copy-promo inline-flex items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-bold text-cyan-700 transition-all shadow-md active:scale-95 hover:bg-cyan-50">
+                        <span>Gunakan:</span>
+                        <code class="font-mono bg-cyan-50 px-2 py-0.5 rounded border border-cyan-100/50">LND017R</code>
                     </button>
-                    <span class="text-xs text-teal-100">Klik untuk menyalin &amp; isi otomatis</span>
+                    <div class="flex items-center gap-2 text-xs text-cyan-100/80">
+                        <svg class="w-4 h-4 animate-pulse" fill="none" stroke="currentColor" stroke-width="2"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+                        </svg>
+                        <span>Ketuk untuk menyalin otomatis</span>
+                    </div>
                 </div>
             </div>
 
             <!-- Dua Promo Pendamping (Kanan - 5 Kolom) -->
-            <div class="flex flex-col gap-4 lg:col-span-5">
-                <div class="flex flex-1 flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5">
-                    <div>
+            <div class="flex flex-col gap-5 lg:col-span-5">
+
+                <!-- Promo 2 -->
+                <div
+                    class="group flex flex-1 flex-col justify-between rounded-3xl border border-slate-100 bg-white p-6 shadow-sm transition-all duration-300 hover:border-cyan-100 hover:shadow-xl hover:shadow-cyan-900/5">
+                    <div class="space-y-2">
                         <div class="flex items-center justify-between">
-                            <h4 class="font-display text-lg font-bold text-slate-800">Cuci 2 Pasang Hemat Rp10rb</h4>
-                            <span class="text-xs font-semibold text-[#0b6b78]">Bundling</span>
+                            <h4
+                                class="text-base sm:text-lg font-bold text-slate-800 group-hover:text-cyan-700 transition-colors">
+                                Cuci 2 Pasang Hemat Rp10rb</h4>
+                            <span
+                                class="inline-flex items-center rounded-lg bg-cyan-50 px-2.5 py-1 text-xs font-bold text-cyan-700 border border-cyan-100/30">Bundling</span>
                         </div>
-                        <p class="mt-1 text-sm text-slate-500">
-                            Gabungkan dua pasang sepatu dalam satu kali transaksi.
+                        <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">
+                            Makin banyak makin hemat. Gabungkan dua pasang sepatu jenis apa saja dalam satu pesanan
+                            transaksi.
                         </p>
                     </div>
-                    <div class="mt-4 flex items-center justify-between border-t border-slate-100 pt-3">
-                        <code class="text-xs font-bold tracking-wide text-slate-700">SEPATU2X</code>
+                    <div class="mt-6 flex items-center justify-between border-t border-slate-50 pt-4">
+                        <code
+                            class="font-mono text-sm font-bold tracking-wider text-slate-700 bg-slate-50 px-3 py-1 rounded-xl border border-slate-100">SEPATU2X</code>
                         <button type="button" data-copy="SEPATU2X"
-                            class="btn-copy-promo cursor-pointer text-xs font-semibold text-[#0b6b78] hover:underline">
-                            Salin kode
+                            class="btn-copy-promo inline-flex items-center gap-1 text-xs font-bold text-cyan-700 hover:text-cyan-800 transition-colors">
+                            <span>Salin Kode</span>
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                            </svg>
                         </button>
                     </div>
                 </div>
 
-                <div class="flex flex-1 flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5">
-                    <div>
+                <!-- Promo 3 -->
+                <div
+                    class="group flex flex-1 flex-col justify-between rounded-3xl border border-slate-100 bg-white p-6 shadow-sm transition-all duration-300 hover:border-cyan-100 hover:shadow-xl hover:shadow-cyan-900/5">
+                    <div class="space-y-2">
                         <div class="flex items-center justify-between">
-                            <h4 class="font-display text-lg font-bold text-slate-800">Gratis Antar-Jemput</h4>
-                            <span class="text-xs font-semibold text-[#0b6b78]">Min. Rp50rb</span>
+                            <h4
+                                class="text-base sm:text-lg font-bold text-slate-800 group-hover:text-cyan-700 transition-colors">
+                                Gratis Antar-Jemput</h4>
+                            <span
+                                class="inline-flex items-center rounded-lg bg-amber-50 px-2.5 py-1 text-xs font-bold text-amber-700 border border-amber-100/30">Min.
+                                Rp50rb</span>
                         </div>
-                        <p class="mt-1 text-sm text-slate-500">
-                            Kurir jemput dan antar balik tanpa biaya tambahan.
+                        <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">
+                            Layanan kurir instan siap menjemput dan mengantarkan kembali sepatu Anda langsung ke depan
+                            pintu rumah.
                         </p>
                     </div>
-                    <div class="mt-4 flex items-center justify-between border-t border-slate-100 pt-3">
-                        <code class="text-xs font-bold tracking-wide text-slate-700">ONGKIRFREE</code>
+                    <div class="mt-6 flex items-center justify-between border-t border-slate-50 pt-4">
+                        <code
+                            class="font-mono text-sm font-bold tracking-wider text-slate-700 bg-slate-50 px-3 py-1 rounded-xl border border-slate-100">ONGKIRFREE</code>
                         <button type="button" data-copy="ONGKIRFREE"
-                            class="btn-copy-promo cursor-pointer text-xs font-semibold text-[#0b6b78] hover:underline">
-                            Salin kode
+                            class="btn-copy-promo inline-flex items-center gap-1 text-xs font-bold text-cyan-700 hover:text-cyan-800 transition-colors">
+                            <span>Salin Kode</span>
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                            </svg>
                         </button>
                     </div>
                 </div>
+
             </div>
         </div>
     </div>
 </section>
+
 
 <section id="order-steps" class="h-screen flex items-center justify-center">
     <div class="p-4 flex flex-col items-center">
@@ -340,7 +333,7 @@
             <!-- Kolom Kiri (6 Kolom): Informasi Pelanggan & Tambah Order -->
             <div class="space-y-4 lg:col-span-6">
                 <!-- Card Informasi Pelanggan -->
-                <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+                <div class="rounded-smborder border-slate-200 bg-white p-4 shadow-sm sm:p-5">
                     <div class="flex items-center justify-between gap-2">
                         <h3 class="font-display flex items-center gap-2 text-base font-bold text-slate-800 sm:text-lg">
                             <svg fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
@@ -629,24 +622,24 @@
 
 @push('scripts')
 <script>
-    const btnAdd = document.getElementById('btn-add')
-    const selectService = document.getElementById('select-service')
-    const selectMethod = document.getElementById('payment-method')
-    const priceOfService = document.getElementById('service-price')
-    const cardContainer = document.getElementById('card-container')
-    let orders = []
+const btnAdd = document.getElementById('btn-add')
+const selectService = document.getElementById('select-service')
+const selectMethod = document.getElementById('payment-method')
+const priceOfService = document.getElementById('service-price')
+const cardContainer = document.getElementById('card-container')
+let orders = []
 
-    function renderCard() {
-        cardContainer.innerHTML = ""
+function renderCard() {
+    cardContainer.innerHTML = ""
 
-        if (orders.length === 0) {
-            cardContainer.innerHTML =
-                `<p class="text-xs text-slate-400 text-center py-4">Belum ada item sepatu yang ditambahkan.</p>`;
-            return;
-        }
+    if (orders.length === 0) {
+        cardContainer.innerHTML =
+            `<p class="text-xs text-slate-400 text-center py-4">Belum ada item sepatu yang ditambahkan.</p>`;
+        return;
+    }
 
-        cardContainer.innerHTML = orders.map((order, i) => {
-            return ` 
+    cardContainer.innerHTML = orders.map((order, i) => {
+        return ` 
             <hr class="my-2 border border-gray-100">
             <div class="flex justify-between items-center">
                     <div class="flex items-center gap-4">
@@ -683,52 +676,52 @@
 
                 </div>
             `
-        }).join('')
+    }).join('')
 
+}
+
+
+function addOrder() {
+
+    const inputShoesName = document.getElementById('input-typeOfShoes')
+    const notes = document.getElementById('text-description').value
+
+    if (!inputShoesName.value.trim() && !selectService.value) {
+        return alert('Tolong isi semuanya terlebih dahulu!')
     }
 
+    let selectedOptions = selectService.selectedIndex
+    let serviceName = selectService.options[selectedOptions].getAttribute('data-name')
+    let servicePrice = parseInt(selectService.options[selectedOptions].getAttribute('data-price'))
 
-    function addOrder() {
+    let serviceId = selectService.value
 
-        const inputShoesName = document.getElementById('input-typeOfShoes')
-        const notes = document.getElementById('text-description').value
+    orders.push({
+        typeof_shoes: inputShoesName.value,
+        service_id: serviceId,
+        serviceName,
+        price: servicePrice,
+        notes
+    })
 
-        if (!inputShoesName.value.trim() && !selectService.value) {
-            return alert('Tolong isi semuanya terlebih dahulu!')
-        }
+    renderCard()
+}
 
-        let selectedOptions = selectService.selectedIndex
-        let serviceName = selectService.options[selectedOptions].getAttribute('data-name')
-        let servicePrice = parseInt(selectService.options[selectedOptions].getAttribute('data-price'))
+function editOrder(index) {
+    let order = orders[index]
+    document.getElementById('input-typeOfShoes').value = order.typeof_shoes
+    document.getElementById('select-service').value = order.service_id
+    document.getElementById('text-description').value = order.notes
+    orders.splice(index, 1)
 
-        let serviceId = selectService.value
+    renderCard()
+}
 
-        orders.push({
-            typeof_shoes: inputShoesName.value,
-            service_id: serviceId,
-            serviceName,
-            price: servicePrice,
-            notes
-        })
+function deleteOrder(index) {
+    orders.splice(index, 1)
+    renderCard()
+}
 
-        renderCard()
-    }
-
-    function editOrder(index) {
-        let order = orders[index]
-        document.getElementById('input-typeOfShoes').value = order.typeof_shoes
-        document.getElementById('select-service').value = order.service_id
-        document.getElementById('text-description').value = order.notes
-        orders.splice(index, 1)
-
-        renderCard()
-    }
-
-    function deleteOrder(index) {
-        orders.splice(index, 1)
-        renderCard()
-    }
-
-    btnAdd.addEventListener('click', addOrder)
+btnAdd.addEventListener('click', addOrder)
 </script>
 @endpush

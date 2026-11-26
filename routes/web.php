@@ -4,11 +4,13 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\HistoryController;
+use App\Http\Controllers\ReportController;
 use App\Http\Controllers\ServiceController;
 use App\Http\Controllers\TransactionController;
 use App\Http\Controllers\TransactionOnlineController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
+use SebastianBergmann\CodeCoverage\Report\Xml\Report;
 
 //public route
 Route::get('/', function () {
@@ -35,7 +37,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/api/users', [UserController::class, 'search']);
     Route::POST('/api/transactions', [TransactionController::class, 'store']);
     Route::get('/api/transactions', [HistoryController::class, 'getData']);
-    Route::get('/api/report', [TransactionController::class, 'getRecap']);
+    Route::get('/api/report', [ReportController::class, 'index']);
 });
 
 Route::get('/vouchers', function () {
@@ -44,7 +46,8 @@ Route::get('/vouchers', function () {
 
 // staff & admin route
 Route::middleware(['auth', 'role:staff'])->group(function () {
-    Route::get('/laporan', [TransactionController::class, 'report'])->name('report');
+    Route::get('/report', [ReportController::class, 'index'])->name('report');
+    Route::get("/report/unduh", [ReportController::class, 'printReport'])->name("report.unduh");
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('admin.dashboard');
     Route::get('/transactions/history', [TransactionController::class, 'history'])->name('transactions.history');
     Route::get('/transactions-online', [TransactionOnlineController::class, 'index'])->name('transactions.online');

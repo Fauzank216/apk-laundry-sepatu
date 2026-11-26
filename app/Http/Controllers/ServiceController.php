@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Service;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class ServiceController extends Controller
 {
@@ -26,11 +27,21 @@ class ServiceController extends Controller
                 'name' => 'required',
                 'price' => ['required', 'numeric'],
                 'description' => 'nullable',
-                'thumbnail' => 'nullable'
             ]
         );
 
-        Service::create($validated);
+        $data = [
+            "name" => $validated["name"],
+            "price" => $validated["price"],
+            "description" => $validated["description"]
+        ];
+
+        if ($request->hasFile("thumbnail")) {
+            $path = $request->file("thumbnail")->store("services", "public");
+            $data["thumbnail"] = $path;
+        }
+
+        Service::create($data);
         return redirect()->back()->with('success', 'Data berhasil ditambahkan');
     }
 
@@ -40,11 +51,27 @@ class ServiceController extends Controller
             [
                 'name' => 'required',
                 'price' => ['required', 'numeric'],
-                'description' => 'nullable',
-                'thumbnail' => 'nullable'
+                'description' => 'nullable'
             ]
         );
-        $service->update($validated);
+
+        $data = [
+            "name" => $validated["name"],
+            "price" => $validated["price"],
+            "description" => $validated["description"]
+        ];
+
+        if ($request->hasFile("thumbnail")) {
+
+            if ($service->thumbnail && Storage::disk("public")->exists($service->thumbnail)) {
+                Storage::disk("public")->delete($service->thumbnail);
+            }
+
+            $path = $request->file("thumbnail")->store("services", "public");
+            $data["thumbnail"] = $path;
+        }
+
+        $service->update($data);
         return redirect()->back()->with('success', 'Data berhasil diperbarui');
     }
 
